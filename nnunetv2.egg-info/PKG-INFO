@@ -1,6 +1,6 @@
-Metadata-Version: 2.1
+Metadata-Version: 2.4
 Name: nnunetv2
-Version: 2.2
+Version: 2.6.0
 Summary: nnU-Net is a framework for out-of-the box image segmentation.
 Author: Helmholtz Imaging Applied Computer Vision Lab
 Author-email: Fabian Isensee <f.isensee@dkfz-heidelberg.de>
@@ -217,17 +217,17 @@ Classifier: License :: OSI Approved :: Apache Software License
 Classifier: Topic :: Scientific/Engineering :: Artificial Intelligence
 Classifier: Topic :: Scientific/Engineering :: Image Recognition
 Classifier: Topic :: Scientific/Engineering :: Medical Science Apps.
-Requires-Python: >=3.9
+Requires-Python: >=3.10
 Description-Content-Type: text/markdown
 License-File: LICENSE
-Requires-Dist: torch>=2.0.0
-Requires-Dist: acvl-utils>=0.2
-Requires-Dist: dynamic-network-architectures>=0.2
+Requires-Dist: torch>=2.1.2
+Requires-Dist: acvl-utils<0.3,>=0.2.3
+Requires-Dist: dynamic-network-architectures<0.4,>=0.3.1
 Requires-Dist: tqdm
 Requires-Dist: dicom2nifti
 Requires-Dist: scipy
-Requires-Dist: batchgenerators>=0.25
-Requires-Dist: numpy
+Requires-Dist: batchgenerators>=0.25.1
+Requires-Dist: numpy>=1.24
 Requires-Dist: scikit-learn
 Requires-Dist: scikit-image>=0.19.3
 Requires-Dist: SimpleITK>=2.2.1
@@ -240,16 +240,27 @@ Requires-Dist: matplotlib
 Requires-Dist: seaborn
 Requires-Dist: imagecodecs
 Requires-Dist: yacs
+Requires-Dist: batchgeneratorsv2>=0.2
+Requires-Dist: einops
+Requires-Dist: blosc2>=3.0.0b1
 Provides-Extra: dev
 Requires-Dist: black; extra == "dev"
 Requires-Dist: ruff; extra == "dev"
 Requires-Dist: pre-commit; extra == "dev"
+Dynamic: license-file
 
 # Welcome to the new nnU-Net!
 
 Click [here](https://github.com/MIC-DKFZ/nnUNet/tree/nnunetv1) if you were looking for the old one instead.
 
 Coming from V1? Check out the [TLDR Migration Guide](documentation/tldr_migration_guide_from_v1.md). Reading the rest of the documentation is still strongly recommended ;-)
+
+## **2024-04-18 UPDATE: New residual encoder UNet presets available!**
+Residual encoder UNet presets substantially improve segmentation performance.
+They ship for a variety of GPU memory targets. It's all awesome stuff, promised! 
+Read more :point_right: [here](documentation/resenc_presets.md) :point_left:
+
+Also check out our [new paper](https://arxiv.org/pdf/2404.09556.pdf) on systematically benchmarking recent developments in medical image segmentation. You might be surprised!
 
 # What is nnU-Net?
 Image datasets are enormously diverse: image dimensionality (2D, 3D), modalities/input channels (RGB image, CT, MRI, microscopy, ...), 
@@ -335,6 +346,7 @@ Read these:
 - [Usage instructions](documentation/how_to_use_nnunet.md)
 
 Additional information:
+- [Learning from sparse annotations (scribbles, slices)](documentation/ignore_label.md)
 - [Region-based training](documentation/region_based_training.md)
 - [Manual data splits](documentation/manual_data_splits.md)
 - [Pretraining and finetuning](documentation/pretraining_and_finetuning.md)

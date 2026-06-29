@@ -1,11 +1,11 @@
-torch>=2.0.0
-acvl-utils>=0.2
-dynamic-network-architectures>=0.2
+torch>=2.1.2
+acvl-utils<0.3,>=0.2.3
+dynamic-network-architectures<0.4,>=0.3.1
 tqdm
 dicom2nifti
 scipy
-batchgenerators>=0.25
-numpy
+batchgenerators>=0.25.1
+numpy>=1.24
 scikit-learn
 scikit-image>=0.19.3
 SimpleITK>=2.2.1
@@ -18,6 +18,9 @@ matplotlib
 seaborn
 imagecodecs
 yacs
+batchgeneratorsv2>=0.2
+einops
+blosc2>=3.0.0b1
 
 [dev]
 black

@@ -143,11 +143,12 @@ class HcuchConverter:
         with open(path_to_mask_labels, 'r') as file:
             labels = json.load(file)
         # Filter labels according to requested labels
-        labels = {
-            key: value
-            for key, value in labels.items()
-            if ','.join([item.strip() for item in value.split(',')]) in requested_labels
-        }
+        if requested_labels is not None:
+            labels = {
+                key: value
+                for key, value in labels.items()
+                if ','.join([item.strip() for item in value.split(',')]) in requested_labels
+            }
         if not labels:
             mask_image = sitk.ReadImage(path_to_mask)
             mask_array = sitk.GetArrayFromImage(mask_image)
